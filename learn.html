@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Learn - AkIra AI Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="learn.html" class="current">Learn</a>
+      </nav>
+
+      <main>
+
+        <div class="akira-box">
+          <img src="images/akira.png" alt="AkIra, the AI guide">
+          <div class="speech">
+            <p class="speaker">AkIra</p>
+            <p id="akira-text"></p>
+            <button id="next-btn" onclick="nextLine()">Next ▶</button>
+          </div>
+        </div>
+
+        <h1>Learn</h1>
+        <p class="intro">Short lessons about how AI works and how to use it well. Read each lesson, then try the quick check at the end.</p>
+
+        <section class="lesson">
+          <h2>Lesson 1: What is AI?</h2>
+          <p><strong>Artificial intelligence (AI)</strong> is when a computer does something that usually needs human thinking, like recognizing a face, translating a language or answering a question.</p>
+          <p>You probably use AI every day without noticing:</p>
+          <ul>
+            <li>Your phone unlocking when it sees your face</li>
+            <li>The videos recommended to you on YouTube or TikTok</li>
+            <li>The next-word suggestions on your phone keyboard</li>
+            <li>Chatbots like ChatGPT, Claude and Gemini</li>
+          </ul>
+
+          <div class="quiz">
+            <p><strong>Quick check:</strong> Which of these uses AI?</p>
+            <button onclick="checkAnswer(this, false)">A light switch</button>
+            <button onclick="checkAnswer(this, true)">Videos recommended to you on YouTube</button>
+            <button onclick="checkAnswer(this, false)">A calculator adding 2 + 2</button>
+            <p class="feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson">
+          <h2>Lesson 2: How does AI learn?</h2>
+          <p>Normal computer programs follow rules that a person writes, like "if an email says FREE MONEY, put it in spam."</p>
+          <p>AI is different. It learns from <strong>examples</strong>. Show it thousands of spam emails and normal emails, and it figures out the patterns by itself. Those examples are called <strong>training data</strong>.</p>
+          <p>Chatbots learn from a huge amount of writing. Then they write answers by <strong>guessing the next word</strong>, over and over. It's like the word suggestions on your phone keyboard, but much bigger.</p>
+          <p>That means AI doesn't really understand things the way people do. It's just very good at patterns.</p>
+
+          <div class="quiz">
+            <p><strong>Quick check:</strong> What is training data?</p>
+            <button onclick="checkAnswer(this, true)">The examples an AI learns from</button>
+            <button onclick="checkAnswer(this, false)">The questions you type into a chatbot</button>
+            <button onclick="checkAnswer(this, false)">A list of rules a person writes</button>
+            <p class="feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson">
+          <h2>Lesson 3: Why AI makes mistakes</h2>
+          <p>Because AI guesses what <em>sounds</em> right, it is sometimes wrong. Here's how:</p>
+          <ul>
+            <li><strong>Hallucinations:</strong> AI can make up facts, quotes or sources that sound completely real.</li>
+            <li><strong>Old information:</strong> AI learns from information up to a certain date, so it might not know about recent events.</li>
+            <li><strong>Bias:</strong> if the examples it learned from were unfair, its answers can be unfair too.</li>
+            <li><strong>Sounding sure:</strong> AI sounds just as confident when it's wrong as when it's right.</li>
+          </ul>
+          <p><strong>The rule:</strong> always double-check names, dates, numbers, quotes and sources that AI gives you.</p>
+
+          <div class="quiz">
+            <p><strong>Quick check:</strong> What is an AI hallucination?</p>
+            <button onclick="checkAnswer(this, false)">When the AI stops working</button>
+            <button onclick="checkAnswer(this, true)">When the AI makes something up and says it like it's true</button>
+            <button onclick="checkAnswer(this, false)">When the AI refuses to answer</button>
+            <p class="feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson coming-soon">
+          <h2>Coming soon</h2>
+          <ul>
+            <li>Lesson 4: Writing good prompts</li>
+            <li>Lesson 5: Researching with AI</li>
+            <li>Lesson 6: Using AI honestly at school</li>
+            <li>Lesson 7: AI tools you can use</li>
+            <li>Lesson 8: Using AI for coding</li>
+          </ul>
+        </section>
+  <!-- FOOTER -->
+        <footer class="site-footer">
+          <p><strong>AkIra AI Academy</strong> · An AI learning portal for high school students</p>
+          <p><a href="index.html">Home</a> · <a href="learn.html">Learn</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const lines = [
+        "Welcome to the lessons!",
+        "Each lesson teaches you one big idea about AI.",
+        "Read it, then try the quick check at the end.",
+        "Let's start with Lesson 1: What is AI?"
+      ];
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

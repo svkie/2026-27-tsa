@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AkIra AI Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+
+      <nav>
+        <div class="nav-logo"><span>A</span>k<span>I</span>ra</div>
+        <a href="index.html" class="current">Home</a>
+        <a href="learn.html">Learn</a>
+      </nav>
+
+      <main>
+
+        <div class="akira-box">
+          <img src="images/akira.png" alt="AkIra, the AI guide">
+          <div class="speech">
+            <p class="speaker">AkIra</p>
+            <p id="akira-text"></p>
+            <button id="next-btn" onclick="nextLine()">Next ▶</button>
+          </div>
+        </div>
+
+        <h1>AkIra AI Class</h1>
+        <p class="intro">AI is everywhere: in your phone, your search results and maybe your homework. This website helps high school students understand what AI really is, find tools that help, and use AI the smart and honest way.</p>
+
+        <a class="button" href="learn.html">Start Lesson 1</a>
+
+              <!-- SECTION 1: Hero -->
+        <section class="hero">
+          <h1>AkIra AI Academy</h1>
+          <p class="intro">AI is everywhere: in your phone, your search results and maybe your homework. This website helps high school students understand what AI really is, find tools that help, and use AI the smart and honest way.</p>
+          <div class="hero-buttons">
+            <a class="button" href="learn.html">Start Lesson 1</a>
+            <a class="button outline" href="#why">Why learn about AI?</a>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Why learn about AI -->
+        <section class="band reveal" id="why">
+          <h2>Why learn about AI?</h2>
+          <div class="cards">
+            <div class="card">
+              <h3>It's already in your life</h3>
+              <p>Your phone, your feed and your search results all use AI.</p>
+            </div>
+            <div class="card">
+              <h3>It can be wrong</h3>
+              <p>AI sometimes makes things up and sounds totally sure about it.</p>
+            </div>
+            <div class="card">
+              <h3>Schools have rules</h3>
+              <p>Knowing how to use AI honestly keeps you out of trouble.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Lessons -->
+        <section class="reveal">
+          <h2>What you'll learn</h2>
+          <div class="cards">
+            <a class="card" href="learn.html#lesson-1">
+              <h3>What is AI?</h3>
+              <p>Where you already use AI every day.</p>
+            </a>
+            <a class="card" href="learn.html#lesson-2">
+              <h3>How AI learns</h3>
+              <p>Training data, and why chatbots guess the next word.</p>
+            </a>
+            <a class="card" href="learn.html#lesson-3">
+              <h3>Why AI makes mistakes</h3>
+              <p>Hallucinations, bias and how to double-check.</p>
+            </a>
+            <div class="card soon">
+              <h3>Good prompts</h3>
+              <p>Coming soon</p>
+            </div>
+            <div class="card soon">
+              <h3>Research with AI</h3>
+              <p>Coming soon</p>
+            </div>
+            <div class="card soon">
+              <h3>Honest use of AI</h3>
+              <p>Coming soon</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Meet AkIra -->
+        <section class="band meet reveal">
+          <img src="images/akira.png" alt="AkIra, the AI guide, in a conductor's uniform">
+          <div>
+            <h2>Meet AkIra</h2>
+            <p>AkIra is your guide through the world of AI. Like a train conductor, AkIra makes sure you get to every stop: how AI works, how to use it, and how to use it honestly.</p>
+            <p>Look closely at the name. The <strong>A</strong> and the <strong>I</strong> spell AI!</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Real story -->
+        <section class="story reveal">
+          <h2>A true story: why you still have to check</h2>
+          <p>In 2023, two lawyers in New York used ChatGPT to find past court cases for an important legal document. Six of the cases did not exist. ChatGPT had made them up. The judge fined the lawyers $5,000.</p>
+          <p><strong>The lesson:</strong> AI can sound sure and still be wrong. Always check the facts.</p>
+        </section>
+
+        <!-- SECTION 6: How it works -->
+        <section class="reveal">
+          <h2>How it works</h2>
+          <div class="steps">
+            <div class="step"><span>1</span><h3>Learn</h3><p>Read a short lesson.</p></div>
+            <div class="step"><span>2</span><h3>Check</h3><p>Answer the quick check.</p></div>
+            <div class="step"><span>3</span><h3>Practice</h3><p>Try it with AkIra (coming soon).</p></div>
+            <div class="step"><span>4</span><h3>Earn</h3><p>Collect badges (coming soon).</p></div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: Ready? -->
+        <section class="band ready reveal">
+          <h2>Ready to start?</h2>
+          <p>Your first lesson takes about 5 minutes.</p>
+          <a class="button gold" href="learn.html">Start Lesson 1</a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+          <p><strong>AkIra AI Academy</strong> · An AI learning portal for high school students</p>
+          <p><a href="index.html">Home</a> · <a href="learn.html">Learn</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const lines = [
+        "Hi, I'm AkIra!",
+        "I'm here to help you learn about AI.",
+        "AI is super useful, but you have to use it the smart way.",
+        "Ready? Click Learn on the left to start your first lesson!"
+      ];
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
