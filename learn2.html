@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Unit 2: AI Skills - AkIra AI Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+      <nav></nav>
+      <main>
+        <div class="akira-box">
+          <img src="images/akira.png" alt="AkIra, the AI guide">
+          <div class="speech">
+            <p class="speaker">AkIra</p>
+            <p id="akira-text"></p>
+            <button id="next-btn" onclick="nextLine()">Next ▶</button>
+          </div>
+        </div>
+
+        <h1>Unit 2: AI Skills</h1>
+        <p class="intro">Now that you know what AI is, learn to use it well: write strong prompts, research smartly and know how much AI is too much.</p>
+
+        <section class="lesson" id="lesson-4">
+          <h2>Lesson 4: Writing good prompts</h2>
+          <p>A <strong>prompt</strong> is what you type to an AI. Vague prompts get vague answers. A good prompt has four parts:</p>
+          <ul>
+            <li><strong>Context:</strong> who you are and what the assignment is (grade, class, topic)</li>
+            <li><strong>Goal:</strong> what you want help with (explain, outline, give feedback, quiz me)</li>
+            <li><strong>Format:</strong> how you want the answer (bullet list, 3 steps, short paragraph)</li>
+            <li><strong>Honest limits:</strong> keep the work yours (don't write it for me, tell me what to double-check)</li>
+          </ul>
+          <div class="quiz" id="prompt-game">
+            <p><strong>Practice: fix this prompt.</strong> Rewrite it so it has all four parts. Hit 3 of 4 to pass.</p>
+            <p class="bad">Bad prompt: "write my essay"</p>
+            <textarea class="prompt-box" id="pg-input" placeholder="Type your better prompt here..."></textarea>
+            <ul class="check-list" id="pg-list">
+              <li>Context: says who you are or what the assignment is</li>
+              <li>Goal: asks for help, like explain, outline or feedback</li>
+              <li>Format: says how the answer should look</li>
+              <li>Honest limits: keeps the work yours or asks for sources to check</li>
+            </ul>
+            <button class="go" onclick="gradePrompt()">Check my prompt</button>
+            <p class="feedback" id="pg-feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson" id="lesson-5">
+          <h2>Lesson 5: Researching with AI</h2>
+          <p>AI is a good <em>starting point</em> for research, but never the finish line.</p>
+          <ul>
+            <li>Ask it to explain a topic in simple words, then list questions you still have.</li>
+            <li>Ask for keywords to search, then search them yourself.</li>
+            <li>If it gives a source, find that source. Hallucinated sources are common.</li>
+            <li>Check every name, date, number and quote in a trusted place like a library database or a .gov or .edu site.</li>
+          </ul>
+          <div class="quiz">
+            <p><strong>Quick check:</strong> AI gives you a quote with a book title. What should you do first?</p>
+            <button onclick="checkAnswer(this, false)">Put it in your paper, since it sounds right</button>
+            <button onclick="checkAnswer(this, true)">Look up the book and find the quote yourself</button>
+            <button onclick="checkAnswer(this, false)">Ask the AI "are you sure?" and trust the answer</button>
+            <p class="feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson" id="lesson-6">
+          <h2>Lesson 6: How much AI is too much?</h2>
+          <p>Slide the scale to see where each kind of AI use lands. The goal: AI helps you learn, it doesn't do the learning for you.</p>
+          <div class="scale">
+            <input type="range" id="scale-in" min="0" max="4" value="0" aria-label="AI usage level" oninput="showScale(this.value)">
+            <div class="scale-bar"></div>
+            <div class="scale-out" id="scale-out"></div>
+          </div>
+
+          <h3 style="margin-top:24px">Check your school's AI policy</h3>
+          <p>Paste your class or school AI rules below. This is a rough keyword check, not an official answer. Always ask your teacher.</p>
+          <textarea class="prompt-box" id="policy-in" placeholder="Paste the AI policy here..."></textarea>
+          <p><button class="go" onclick="checkPolicy()">Check policy</button></p>
+          <p class="feedback" id="policy-out"></p>
+
+          <div class="quiz">
+            <p><strong>Quick check:</strong> Which use of AI is the safest?</p>
+            <button onclick="checkAnswer(this, false)">Having AI write and submit your whole assignment</button>
+            <button onclick="checkAnswer(this, true)">Asking AI to quiz you on what you studied</button>
+            <button onclick="checkAnswer(this, false)">Copying AI answers without reading them</button>
+            <p class="feedback"></p>
+          </div>
+        </section>
+
+        <section class="lesson coming-soon">
+          <h2>Coming soon</h2>
+          <ul>
+            <li>Lesson 7: AI tools you can use</li>
+            <li>Lesson 8: Using AI for coding</li>
+            <li>Practice chat with AkIra</li>
+          </ul>
+        </section>
+
+        <footer class="site-footer">
+          <p><strong>AkIra AI Academy</strong> · An AI learning portal for high school students</p>
+        </footer>
+      </main>
+    </div>
+    <script>
+      const lines = [
+        "Welcome to Unit 2!",
+        "Here you'll practice real skills, not just read about them.",
+        "Try fixing the bad prompt. It earns you XP!"
+      ];
+      const LEVELS = [
+        ["No AI", "You did it all yourself. Always allowed, but you can still use AI to study."],
+        ["Idea helper", "Brainstorming topics or getting unstuck. Usually fine. Check your policy."],
+        ["Study buddy", "Explaining concepts, quizzing you, checking your understanding. Great use."],
+        ["Editor", "Feedback on a draft you wrote. Often needs permission or a note saying you used it."],
+        ["AI does the work", "AI writes it and you hand it in. This is cheating at almost every school."]
+      ];
+      function showScale(v) {
+        document.getElementById('scale-out').innerHTML = '<strong>Level ' + v + ': ' + LEVELS[v][0] + '</strong><br>' + LEVELS[v][1];
+        earn('x-scale', 5);
+      }
+      showScale = (f => v => { document.getElementById('scale-out').innerHTML = '<strong>Level ' + v + ': ' + LEVELS[v][0] + '</strong><br>' + LEVELS[v][1]; if (v > 0) earn('x-scale', 5); })();
+      document.getElementById('scale-out').innerHTML = '<strong>Level 0: ' + LEVELS[0][0] + '</strong><br>' + LEVELS[0][1];
+
+      function gradePrompt() {
+        const t = document.getElementById('pg-input').value;
+        const tests = [/grade|class|student|homework|assignment|essay about|for my|i'm|i am/i,
+                       /explain|outline|feedback|brainstorm|quiz|check|improve|summar|help me/i,
+                       /bullet|list|paragraph|steps|table|words|sentences|example/i,
+                       /don'?t write|without writing|my own|sources|cite|double-check|verify/i];
+        let score = 0;
+        document.querySelectorAll('#pg-list li').forEach((li, i) => {
+          const ok = t.length > 20 && tests[i].test(t);
+          li.classList.toggle('ok', ok); if (ok) score++;
+        });
+        const f = document.getElementById('pg-feedback');
+        if (score >= 3) { f.textContent = 'Nice! ' + score + '/4. That prompt will get a far better answer. 🎉'; earn('learn2.html-prompt', 10 + score * 5); }
+        else f.textContent = score + '/4. Add the missing parts and check again.';
+      }
+
+      function checkPolicy() {
+        const t = document.getElementById('policy-in').value.toLowerCase();
+        const o = document.getElementById('policy-out');
+        if (t.length < 20) { o.textContent = 'Paste a few sentences of the policy first.'; return; }
+        const no = /(no|not|never|prohibit|ban|forbid)\w*[^.]{0,30}\b(ai|chatgpt|generative)/.test(t);
+        const rules = /permission|disclose|cite|acknowledge|teacher approv|allowed|permitted/.test(t);
+        o.textContent = no ? 'This looks strict: AI seems to be banned or limited. Stay at Level 0 to 1 and ask your teacher.'
+          : rules ? 'This looks like AI is allowed with rules. Stay at Level 1 to 3 and cite or disclose your use.'
+          : 'Nothing clear found. Ask your teacher before using AI on graded work.';
+        earn('x-scale', 5);
+      }
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
