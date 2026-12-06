@@ -387,3 +387,55 @@ nav a.current {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }
+/* ===== 10. COLOR THEMES (chosen on the welcome screen / Progress page) ===== */
+[data-theme=bright]{--bg:#fff7ec;--main:#d9482f;--dark:#4a2275;--gold:#ffb703;--line:#f1dfc8;--muted:#6b5a52}
+[data-theme=neutral]{--bg:#f4f1ec;--main:#5a5148;--dark:#2f2a26;--gold:#b08d57;--line:#e0d9ce;--muted:#6f675f}
+[data-theme=cool]{--bg:#0f1720;--card:#16212d;--text:#e6f1ff;--muted:#8fa6bd;--line:#26384a;--main:#4cc9f0;--dark:#0a1118;--gold:#7df9c2}
+[data-theme=cool] .button{color:#0a1118}
+[data-theme=cool] .quiz button,[data-theme=cool] .prompt-box{background:#0f1720;color:var(--text)}
+
+/* ===== 11. QUIZ BUTTONS (your quiz buttons had no styles before) ===== */
+.quiz button{display:block;width:100%;max-width:900px;text-align:left;margin:10px 0;padding:14px 18px;font:inherit;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .2s,transform .2s}
+.quiz button:hover:not(:disabled){border-color:var(--main);transform:translateX(4px)}
+.quiz button.right{background:var(--right);border-color:var(--right);color:#fff;animation:pop .3s}
+.quiz button.wrong{background:var(--wrong);border-color:var(--wrong);color:#fff;animation:shake .3s}
+.quiz button:disabled:not(.right){opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ===== 12. XP, TOAST, WELCOME ===== */
+.xp-chip{margin-top:auto;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;text-align:center}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--dark);color:#fff;border-left:6px solid var(--gold);padding:14px 20px;border-radius:12px;z-index:50;animation:fadeUp .4s}
+.welcome{position:fixed;inset:0;background:rgba(27,58,63,.85);display:grid;place-items:center;z-index:100;padding:16px}
+.welcome-card{background:var(--card);color:var(--text);border-radius:24px;padding:32px;max-width:560px;width:100%}
+.welcome-card input{font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:100%;margin-bottom:14px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.pick button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid var(--main);background:transparent;color:var(--main);cursor:pointer}
+.pick button.on{background:var(--main);color:#fff}
+[data-theme=cool] .pick button.on{color:#0a1118}
+
+/* ===== 13. PROGRESS PAGE ===== */
+.xpbar{height:18px;background:var(--line);border-radius:99px;overflow:hidden;max-width:600px}
+.xpbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .8s}
+.rings{display:flex;flex-wrap:wrap;gap:28px;margin:20px 0 40px}
+.ring{text-align:center;text-decoration:none;color:var(--text);width:150px}
+.ring .dial{width:120px;height:120px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:conic-gradient(var(--main) calc(var(--pct)*1%),var(--line) 0);font-weight:700;font-size:22px}
+.ring .dial span{background:var(--bg);width:90px;height:90px;border-radius:50%;display:grid;place-items:center}
+.ring.locked{opacity:.5}
+.badges{display:flex;flex-wrap:wrap;gap:18px}
+.badge{width:150px;text-align:center;padding:18px 10px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.badge b{display:block;font-size:40px}
+.badge.off{filter:grayscale(1);opacity:.45}
+.badge small{color:var(--muted)}
+
+/* ===== 14. LEARN PAGE 2: PROMPT GAME + AI SCALE ===== */
+.prompt-box{width:100%;max-width:900px;min-height:110px;font:inherit;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text)}
+.bad{background:#fbe9e7;color:#7a2a22;border-radius:12px;padding:12px 16px;max-width:900px}
+.check-list{list-style:none;padding:0}
+.check-list li:before{content:"⬜ "}
+.check-list li.ok:before{content:"✅ "}
+.go{background:var(--main);color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer}
+[data-theme=cool] .go{color:#0a1118}
+.scale input{width:100%;max-width:900px}
+.scale-bar{height:20px;max-width:900px;border-radius:99px;background:linear-gradient(90deg,#2f8f5b 0 40%,#e0b030 40% 70%,#c8473d 70%)}
+.scale-out{max-width:900px;border-left:8px solid var(--main);padding:8px 16px;background:var(--bg);border-radius:0 12px 12px 0}
+.xpbar{margin-bottom:20px}

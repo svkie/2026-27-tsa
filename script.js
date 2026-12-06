@@ -56,7 +56,7 @@ function checkAnswer(button, isRight) {
 
   if (isRight) {
     button.classList.add('right');
-    feedback.textContent = 'Correct! Nice job! 🎉';
+    feedback.textContent = 'Correct! Nice job!';
     // Lock the quiz so nothing else can be clicked
     buttons.forEach(function (b) {
       b.disabled = true;
@@ -66,3 +66,111 @@ function checkAnswer(button, isRight) {
     feedback.textContent = 'Not quite. Read the lesson again and try another answer.';
   }
 }
+
+/* ===== SAVE, XP, BADGES, THEMES, NAV ===== */
+const KEY = 'akiraSave';
+const PAGES = [['index.html','Home'],['learn.html','Unit 1: Basics'],['learn2.html','Unit 2: Skills'],['learn3.html','Unit 3: Ethics'],['practice.html','Practice Chat'],['progress.html','My Progress']];
+const UNITS = [
+  {n:'Unit 1: AI Basics', p:'learn.html', t:3},
+  {n:'Unit 2: AI Skills', p:'learn2.html', t:3},
+  {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:3}
+];
+const done = d => Object.keys(d.done).length;
+const BADGES = [
+  ['👣','First Step','Finish 1 check', d => done(d) >= 1],
+  ['🧠','AI Explorer','Finish 3 checks', d => done(d) >= 3],
+  ['✍️','Prompt Pro','Pass Fix the Prompt', d => !!d.done['learn2.html-prompt']],
+  ['⚖️','Balanced','Try the AI Use Scale', d => !!d.done['x-scale']],
+  ['🛡️','Safe & Smart','Finish Unit 3', d => Object.keys(d.done).filter(k => k.startsWith('learn3.html')).length >= 3],
+  ['💬','Chatterbox','Use Practice Chat', d => !!d.done['practice.html-chat']],
+  ['🏆','Century','Earn 100 XP', d => d.xp >= 100]
+];
+function load() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  d.done = d.done || {}; d.xp = d.xp || 0;
+  return d;
+}
+function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+function earned(d) { return BADGES.filter(b => b[3](d)).map(b => b[1]); }
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+// Give XP once per activity
+function earn(id, xp) {
+  const d = load();
+  if (d.done[id]) return;
+  const before = earned(d);
+  d.done[id] = 1; d.xp += xp;
+  save(d);
+  const n = document.getElementById('xp-n'); if (n) n.textContent = d.xp;
+  toast('+' + xp + ' XP');
+  earned(d).filter(b => !before.includes(b)).forEach((b, i) =>
+    setTimeout(() => toast('🎖️ New badge: ' + b), 1200 * (i + 1)));
+}
+
+// Wrap your checkAnswer so right answers earn XP (10 on first try, 5 after a miss)
+const _check = checkAnswer;
+checkAnswer = function (btn, ok) {
+  const quiz = btn.parentElement;
+  _check(btn, ok);
+  if (!ok) { quiz.dataset.miss = 1; return; }
+  const i = Array.from(document.querySelectorAll('.quiz')).indexOf(quiz);
+  const file = location.pathname.split('/').pop() || 'index.html';
+  earn(file + '-q' + i, quiz.dataset.miss ? 5 : 10);
+};
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  const d = load(); d.theme = t; save(d);
+}
+
+(function setup() {
+  const d = load();
+  document.documentElement.dataset.theme = d.theme || '';
+  const file = location.pathname.split('/').pop() || 'index.html';
+  if (file.startsWith('learn')) { d.last = file; save(d); }
+
+  // Same nav on every page
+  const nav = document.querySelector('nav');
+  if (nav) {
+    nav.innerHTML = '<div class="nav-logo"><span>A</span>k<span>I</span>ra</div>' +
+      PAGES.map(p => '<a href="' + p[0] + '"' + (p[0] === file ? ' class="current"' : '') + '>' + p[1] + '</a>').join('') +
+      '<div class="xp-chip">⭐ <b id="xp-n">' + d.xp + '</b> XP</div>';
+  }
+
+  // Welcome screen on the first visit
+  if (!d.welcomed) {
+    const w = document.createElement('div');
+    w.className = 'welcome';
+    w.innerHTML = '<div class="welcome-card" role="dialog" aria-label="Welcome">' +
+      '<h2>Welcome to AkIra AI Academy!</h2><p>Let\'s set things up. You can change this later.</p>' +
+      '<label>Your name<input id="w-name" placeholder="Type a name"></label>' +
+      '<p><strong>What will you use AI for?</strong></p><div class="pick" id="w-use">' +
+      '<button>School</button><button>Work</button><button>Home</button></div>' +
+      '<p><strong>Pick a look</strong></p><div class="pick" id="w-theme">' +
+      '<button data-t="">Teal (default)</button><button data-t="bright">Bright</button>' +
+      '<button data-t="neutral">Neutral</button><button data-t="cool">Techy cool</button></div>' +
+      '<button class="go" id="w-go">Start learning</button></div>';
+    document.body.appendChild(w);
+    let use = 'School';
+    w.querySelectorAll('#w-use button').forEach(b => b.onclick = () => {
+      w.querySelectorAll('#w-use button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); use = b.textContent;
+    });
+    w.querySelectorAll('#w-theme button').forEach(b => b.onclick = () => {
+      w.querySelectorAll('#w-theme button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); setTheme(b.dataset.t);
+    });
+    document.getElementById('w-go').onclick = () => {
+      const e = load();
+      e.name = document.getElementById('w-name').value.trim() || 'Student';
+      e.use = use; e.welcomed = true; save(e); w.remove();
+    };
+  }
+})();

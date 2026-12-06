@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>My Progress - AkIra AI Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+      <nav></nav>
+      <main>
+        <div class="akira-box">
+          <img src="images/akira.png" alt="AkIra, the AI guide">
+          <div class="speech">
+            <p class="speaker">AkIra</p>
+            <p id="akira-text"></p>
+            <button id="next-btn" onclick="nextLine()">Next ▶</button>
+          </div>
+        </div>
+        <h1 id="hello">Welcome!</h1>
+        <p id="level"></p>
+        <div class="xpbar"><i id="bar"></i></div>
+        <p><a class="button" id="resume" href="learn.html">Pick up where you left off</a></p>
+
+        <h2>Units</h2>
+        <div class="rings" id="rings"></div>
+        <h2>Badges</h2>
+        <div class="badges" id="badges"></div>
+
+        <h2 style="margin-top:40px">Settings</h2>
+        <div class="pick" id="themes">
+          <button data-t="">Teal</button><button data-t="bright">Bright</button>
+          <button data-t="neutral">Neutral</button><button data-t="cool">Techy cool</button>
+        </div>
+        <p><button class="go" onclick="if(confirm('Erase all progress?')){localStorage.removeItem(KEY);location.reload()}">Reset progress</button></p>
+      </main>
+    </div>
+    <script>
+      const lines = ["This is your progress page.", "Finish quick checks and practice to earn XP and badges!"];
+    </script>
+    <script src="script.js"></script>
+    <script>
+      const d = load();
+      document.getElementById('hello').textContent = 'Welcome, ' + (d.name || 'Student') + '!';
+      const lvl = Math.floor(d.xp / 50) + 1;
+      document.getElementById('level').textContent = 'Level ' + lvl + ' · ' + d.xp + ' XP · ' + (50 - d.xp % 50) + ' XP to next level';
+      document.getElementById('bar').style.width = (d.xp % 50) * 2 + '%';
+      document.getElementById('resume').href = d.last || 'learn.html';
+      document.getElementById('rings').innerHTML = UNITS.map(u => {
+        const n = u.p ? Object.keys(d.done).filter(k => k.startsWith(u.p)).length : 0;
+        const pct = u.t ? Math.round(100 * n / u.t) : 0;
+        const tag = u.p ? '<a class="ring" href="' + u.p + '">' : '<div class="ring locked">';
+        return tag + '<div class="dial" style="--pct:' + pct + '"><span>' + (u.p ? pct + '%' : '🔒') + '</span></div><strong>' + u.n + '</strong></' + (u.p ? 'a' : 'div') + '>';
+      }).join('');
+      const got = earned(d);
+      document.getElementById('badges').innerHTML = BADGES.map(b =>
+        '<div class="badge' + (got.includes(b[1]) ? '' : ' off') + '"><b>' + b[0] + '</b>' + b[1] + '<br><small>' + b[2] + '</small></div>').join('');
+      document.querySelectorAll('#themes button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+    </script>
+  </body>
+</html>

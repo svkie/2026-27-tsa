@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Practice Chat - AkIra AI Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="page">
+      <nav></nav>
+      <main>
+        <div class="akira-box">
+          <img src="images/akira.png" alt="AkIra, the AI guide">
+          <div class="speech">
+            <p class="speaker">AkIra</p>
+            <p id="akira-text"></p>
+            <button id="next-btn" onclick="nextLine()">Next ▶</button>
+          </div>
+        </div>
+
+        <h1>Practice Chat</h1>
+<p class="intro">Practice writing prompts with AkIra. This is a practice partner that checks your prompt for the four parts. It is not a real AI.</p>
+<section class="lesson"><div id="chat" aria-live="polite"></div>
+<textarea class="prompt-box" id="msg" placeholder="Try: I'm in 10th grade and my history essay is about the Civil War. Give me a 5-point outline in a bullet list, but don't write it for me."></textarea>
+<p><button class="go" onclick="send()">Send to AkIra</button></p></section></main></div>
+<script>const lines=["Practice makes prompts!","Write a prompt for any school task, and I'll tell you what's missing."];
+const T=[[/grade|class|student|homework|assignment|for my|i'm|i am/i,'context (who you are, what the assignment is)'],[/explain|outline|feedback|brainstorm|quiz|check|improve|summar|help me/i,'a goal (explain, outline, give feedback)'],[/bullet|list|paragraph|steps|table|words|sentences|example/i,'a format (bullet list, 3 steps)'],[/don'?t write|without writing|my own|sources|cite|verify|double-check/i,'honest limits (keep the work yours)']];
+function say(w,t){const c=document.getElementById('chat');const p=document.createElement('p');p.className=w=='me'?'bad':'scale-out';p.textContent=(w=='me'?'You: ':'AkIra: ')+t;c.appendChild(p)}
+function send(){const m=document.getElementById('msg');const t=m.value.trim();if(t.length<10){say('ak','Write a full prompt first, at least a sentence.');return}
+say('me',t);const miss=T.filter(x=>!x[0].test(t)).map(x=>x[1]);
+say('ak',miss.length==0?'Excellent! All four parts. A real AI would give you a focused, useful answer.':miss.length==1?'So close! Add '+miss[0]+'.':'Good start. Try adding: '+miss.join('; ')+'.');
+if(miss.length<=1)earn('practice.html-chat',10);m.value=''}</script>
+<script src="script.js"></script></body></html>
