@@ -66,39 +66,6 @@
           </div>
         </section>
 
-        <section class="lesson" id="lesson-6">
-          <h2>Lesson 6: How much AI is too much?</h2>
-          <p>Slide the scale to see where each kind of AI use lands. The goal: AI helps you learn, it doesn't do the learning for you.</p>
-          <div class="scale">
-            <input type="range" id="scale-in" min="0" max="4" value="0" aria-label="AI usage level" oninput="showScale(this.value)">
-            <div class="scale-bar"></div>
-            <div class="scale-out" id="scale-out"></div>
-          </div>
-
-          <h3 style="margin-top:24px">Check your school's AI policy</h3>
-          <p>Paste your class or school AI rules below. This is a rough keyword check, not an official answer. Always ask your teacher.</p>
-          <textarea class="prompt-box" id="policy-in" placeholder="Paste the AI policy here..."></textarea>
-          <p><button class="go" onclick="checkPolicy()">Check policy</button></p>
-          <p class="feedback" id="policy-out"></p>
-
-          <div class="quiz">
-            <p><strong>Quick check:</strong> Which use of AI is the safest?</p>
-            <button onclick="checkAnswer(this, false)">Having AI write and submit your whole assignment</button>
-            <button onclick="checkAnswer(this, true)">Asking AI to quiz you on what you studied</button>
-            <button onclick="checkAnswer(this, false)">Copying AI answers without reading them</button>
-            <p class="feedback"></p>
-          </div>
-        </section>
-
-        <section class="lesson coming-soon">
-          <h2>Coming soon</h2>
-          <ul>
-            <li>Lesson 7: AI tools you can use</li>
-            <li>Lesson 8: Using AI for coding</li>
-            <li>Practice chat with AkIra</li>
-          </ul>
-        </section>
-
         <footer class="site-footer">
           <p><strong>AkIra AI Academy</strong> · An AI learning portal for high school students</p>
         </footer>
