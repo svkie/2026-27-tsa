@@ -439,3 +439,27 @@ nav a.current {
 .scale-bar{height:20px;max-width:900px;border-radius:99px;background:linear-gradient(90deg,#2f8f5b 0 40%,#e0b030 40% 70%,#c8473d 70%)}
 .scale-out{max-width:900px;border-left:8px solid var(--main);padding:8px 16px;background:var(--bg);border-radius:0 12px 12px 0}
 .xpbar{margin-bottom:20px}
+
+/* ===== MEET AKIRA SECTION ===== */
+.meet {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.meet img {
+  width: clamp(140px, 16vw, 240px);
+  flex-shrink: 0;
+}
+
+.meet > div {
+  flex: 1;
+}
+
+@media (max-width: 800px) {
+  .meet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
