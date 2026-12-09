@@ -69,7 +69,7 @@ function checkAnswer(button, isRight) {
 
 /* ===== SAVE, XP, BADGES, THEMES, NAV ===== */
 const KEY = 'akiraSave';
-const PAGES = [['index.html','Home'],['learn.html','Unit 1: Basics'],['learn2.html','Unit 2: Skills'],['learn3.html','Unit 3: Ethics'],['practice.html','Practice Chat'],['progress.html','My Progress']];
+const PAGES = [['index.html','Home'],['learn.html','Unit 1: Basics'],['learn2.html','Unit 2: Skills'],['learn3.html','Unit 3: Ethics'],['practice.html','Practice Chat'],['progress.html','My Progress']['resources.html','Sources'],];
 const UNITS = [
   {n:'Unit 1: AI Basics', p:'learn.html', t:3},
   {n:'Unit 2: AI Skills', p:'learn2.html', t:3},
@@ -141,7 +141,7 @@ function setTheme(t) {
   if (nav) {
     nav.innerHTML = '<div class="nav-logo"><span>A</span>k<span>I</span>ra</div>' +
       PAGES.map(p => '<a href="' + p[0] + '"' + (p[0] === file ? ' class="current"' : '') + '>' + p[1] + '</a>').join('') +
-      '<div class="xp-chip">⭐ <b id="xp-n">' + d.xp + '</b> XP</div>';
+      '<div class="xp-chip"> <b id="xp-n">' + d.xp + '</b> XP</div>';
   }
 
   // Welcome screen on the first visit
@@ -174,3 +174,23 @@ function setTheme(t) {
     };
   }
 })();
+const TASKS = [
+  "History essay on the Civil War, and you don't know how to start.",
+  "Stuck on a quadratic equation. Ask it to explain, not just solve.",
+  "You wrote a paragraph for English class and want feedback on it.",
+  "Biology test on cells on Friday, and you want to study.",
+  "Science fair project on climate change, and you need sources to check.",
+  "Your Python code has an error and you don't understand it."
+];
+let current = null;
+TASKS.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.textContent = 'Challenge ' + (i + 1);
+  b.onclick = () => {
+    current = i;
+    document.getElementById('task-box').textContent = 'Your challenge: ' + t;
+    document.querySelectorAll('#tasks button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+  };
+  document.getElementById('tasks').appendChild(b);
+});

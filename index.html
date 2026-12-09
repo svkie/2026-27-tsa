@@ -30,9 +30,11 @@
 
         <h1>AkIra AI Class</h1>
         <p class="intro">AI is everywhere: in your phone, your search results and maybe your homework. This website helps high school students understand what AI really is, find tools that help, and use AI the smart and honest way.</p>
-
-        <a class="button" href="learn.html">Start Lesson 1</a>
-
+<div class="hero-buttons">
+  <a class="button" href="learn.html">Start Lesson 1</a>
+  <a class="button outline" href="progress.html"> My Progress</a>
+  <a class="button outline" href="#why">Why learn about AI?</a>
+</div>
               <!-- SECTION 1: Hero -->
         <section class="hero">
           <h1>AkIra AI Academy</h1>
@@ -53,11 +55,11 @@
             </div>
             <div class="card">
               <h3>It can be wrong</h3>
-              <p>AI sometimes makes things up and sounds totally sure about it.</p>
+              <p>AI sometimes makes things up even if it seems sure about it.</p>
             </div>
             <div class="card">
               <h3>Schools have rules</h3>
-              <p>Knowing how to use AI honestly keeps you out of trouble.</p>
+              <p>Knowing how to use AI honestly keeps you out of trouble and is a great tool to have.</p>
             </div>
           </div>
         </section>
@@ -68,26 +70,26 @@
           <div class="cards">
             <a class="card" href="learn.html#lesson-1">
               <h3>What is AI?</h3>
-              <p>Where you already use AI every day.</p>
+              <p>Where you already use AI every day, how AI learns, and why AI makes mistakes.</p>
             </a>
             <a class="card" href="learn.html#lesson-2">
-              <h3>How AI learns</h3>
-              <p>Training data, and why chatbots guess the next word.</p>
+              <h3>Writing with AI</h3>
+              <p>Prompt writing and researching with AI.</p>
             </a>
             <a class="card" href="learn.html#lesson-3">
-              <h3>Why AI makes mistakes</h3>
-              <p>Hallucinations, bias and how to double-check.</p>
+              <h3>Using AI Responsibly</h3>
+              <p>AI is a tool not a shortcut, why using AI safely is important.</p>
             </a>
             <div class="card soon">
-              <h3>Good prompts</h3>
+              <h3>Catching deepfakes</h3>
               <p>Coming soon</p>
             </div>
             <div class="card soon">
-              <h3>Research with AI</h3>
+              <h3>AI in the future</h3>
               <p>Coming soon</p>
             </div>
             <div class="card soon">
-              <h3>Honest use of AI</h3>
+              <h3>Different AI, different uses</h3>
               <p>Coming soon</p>
             </div>
           </div>
@@ -98,8 +100,7 @@
           <img src="images/akira.PNG" alt="AkIra, the AI guide, in a conductor's uniform">
           <div>
             <h2>Meet AkIra</h2>
-            <p>AkIra is your guide through the world of AI. Like a train conductor, AkIra makes sure you get to every stop: how AI works, how to use it, and how to use it honestly.</p>
-            <p>Look closely at the name. The <strong>A</strong> and the <strong>I</strong> spell AI!</p>
+            <p>AkIra is your guide through the world of AI. Like a train conductor, AkIra makes sure to get you to every stop to learn everything about AI.</p>
           </div>
         </section>
 
@@ -107,7 +108,7 @@
         <section class="story reveal">
           <h2>A true story: why you still have to check</h2>
           <p>In 2023, two lawyers in New York used ChatGPT to find past court cases for an important legal document. Six of the cases did not exist. ChatGPT had made them up. The judge fined the lawyers $5,000.</p>
-          <p><strong>The lesson:</strong> AI can sound sure and still be wrong. Always check the facts.</p>
+          <p><strong>The lesson:</strong> AI can sound sure and still be wrong, so checking the facts is crucial.</p>
         </section>
 
         <!-- SECTION 6: How it works -->
@@ -119,6 +120,10 @@
             <div class="step"><span>3</span><h3>Practice</h3><p>Try it with AkIra.</p></div>
             <div class="step"><span>4</span><h3>Earn</h3><p>Collect badges.</p></div>
           </div>
+          <div class="journey">
+  <p id="journey-text">Your journey: 0% complete</p>
+  <div class="xpbar"><i id="journey-bar"></i></div>
+</div>
         </section>
 
         <!-- SECTION 7: Ready? -->
@@ -144,6 +149,17 @@
         "Ready? Click Learn on the left to start your first lesson!"
       ];
     </script>
-    <script src="script.js"></script>
+    <script src="script.js">
+  const d = load();
+  let finished = 0, total = 0;
+  UNITS.forEach(u => {
+    total += u.t;
+    finished += Object.keys(d.done).filter(k => k.startsWith(u.p)).length;
+  });
+  const pct = Math.round(100 * finished / total);
+  document.getElementById('journey-bar').style.width = pct + '%';
+  document.getElementById('journey-text').textContent =
+    'Your journey: ' + pct + '% complete (' + finished + ' of ' + total + ' activities)';
+</script>
   </body>
 </html>
