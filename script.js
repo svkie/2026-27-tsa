@@ -44,7 +44,8 @@ if (document.getElementById('akira-text')) {
   typeLine(lines[0]);
 }
 // Runs when someone clicks a quiz answer
-function checkAnswer(button, isRight) {
+function checkAnswer(button, isRight, why) {
+  feedback.textContent = 'Correct! ' + (why || 'Nice job!');
   const quiz = button.parentElement;
   const buttons = quiz.querySelectorAll('button');
   const feedback = quiz.querySelector('.feedback');
@@ -56,7 +57,7 @@ function checkAnswer(button, isRight) {
 
   if (isRight) {
     button.classList.add('right');
-    feedback.textContent = 'Correct! Nice job!';
+       feedback.textContent = 'Correct! ' + (why || 'Nice job!');
     // Lock the quiz so nothing else can be clicked
     buttons.forEach(function (b) {
       b.disabled = true;
@@ -69,11 +70,18 @@ function checkAnswer(button, isRight) {
 
 /* ===== SAVE, XP, BADGES, THEMES, NAV ===== */
 const KEY = 'akiraSave';
-const PAGES = [['index.html','Home'],['learn.html','Unit 1: Basics'],['learn2.html','Unit 2: Skills'],['learn3.html','Unit 3: Ethics'],['practice.html','Practice Chat'],['progress.html','My Progress']['resources.html','Sources'],];
-const UNITS = [
-  {n:'Unit 1: AI Basics', p:'learn.html', t:3},
-  {n:'Unit 2: AI Skills', p:'learn2.html', t:3},
-  {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:3}
+const PAGES = [
+  ['index.html','Home'],
+  ['learn.html','Unit 1: Basics'],
+  ['learn2.html','Unit 2: Skills'],
+  ['learn3.html','Unit 3: Ethics'],
+  ['practice.html','Practice Chat'],
+  ['resources.html','Sources'],
+  ['progress.html','My Progress']
+];const UNITS = [
+  {n:'Unit 1: AI Basics', p:'learn.html', t:6},
+  {n:'Unit 2: AI Skills', p:'learn2.html', t:4},
+  {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:6}
 ];
 const done = d => Object.keys(d.done).length;
 const BADGES = [
@@ -116,9 +124,9 @@ function earn(id, xp) {
 
 // Wrap your checkAnswer so right answers earn XP (10 on first try, 5 after a miss)
 const _check = checkAnswer;
-checkAnswer = function (btn, ok) {
+checkAnswer = function (btn, ok, why) {
   const quiz = btn.parentElement;
-  _check(btn, ok);
+  _check(btn, ok, why);
   if (!ok) { quiz.dataset.miss = 1; return; }
   const i = Array.from(document.querySelectorAll('.quiz')).indexOf(quiz);
   const file = location.pathname.split('/').pop() || 'index.html';
@@ -141,7 +149,7 @@ function setTheme(t) {
   if (nav) {
     nav.innerHTML = '<div class="nav-logo"><span>A</span>k<span>I</span>ra</div>' +
       PAGES.map(p => '<a href="' + p[0] + '"' + (p[0] === file ? ' class="current"' : '') + '>' + p[1] + '</a>').join('') +
-      '<div class="xp-chip"> <b id="xp-n">' + d.xp + '</b> XP</div>';
+      '<div class="xp-chip">⭐<b id="xp-n">' + d.xp + '</b> XP</div>';
   }
 
   // Welcome screen on the first visit

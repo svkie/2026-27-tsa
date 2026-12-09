@@ -29,39 +29,57 @@
         <p class="intro">Short lessons about how AI works and how to use it well. Read each lesson, then try the quick check at the end.</p>
 
         <section class="lesson">
-          <h2>Lesson 1: What is AI?</h2>
-          <p><strong>Artificial intelligence (AI)</strong> is when a computer does something that usually needs human thinking, like recognizing a face, translating a language or answering a question.</p>
-          <p>You probably use AI every day without noticing:</p>
-          <ul>
-            <li>Your phone unlocking when it sees your face</li>
-            <li>The videos recommended to you on YouTube or TikTok</li>
-            <li>The next-word suggestions on your phone keyboard</li>
-            <li>Chatbots like ChatGPT, Claude and Gemini</li>
-          </ul>
+  <p>Let's start with a definition. <strong>Artificial intelligence (AI)</strong> is any computer system that performs a task we normally associate with human thinking, such as recognizing faces, translating languages, or deciding what you might want to watch next.</p>
+<p>AI is a broad field, not a single product. You already interact with several kinds of it:</p>
+<ul>
+  <li>Face unlock on your phone</li>
+  <li>Recommendations on YouTube or TikTok</li>
+  <li>Next-word suggestions on your keyboard</li>
+  <li>Chatbots like ChatGPT, Claude and Gemini</li>
+</ul>
+<p>Now consider <em>how</em> systems like these get built. A thermostat that switches on the heat below 68°F follows an instruction a person wrote. A streaming service, on the other hand, was never handed a list of your favorite genres. It worked out your taste from patterns in what millions of viewers watched. That second approach is called <strong>machine learning</strong>, and it is one approach within the larger field of AI.</p>
+<p>As you move through this unit, ask yourself about every system you meet: how was it built?</p>
+  <div class="quiz">
+  <p><strong>Apply it:</strong> A bank wants to flag fraudulent card purchases. Which design is an example of machine learning?</p>
+  <button onclick="checkAnswer(this, false)">Flag every purchase over $5,000</button>
+  <button onclick="checkAnswer(this, false)">Flag purchases from a list of countries chosen by a manager</button>
+  <button onclick="checkAnswer(this, true, 'It found patterns in past examples instead of following a written rule.')">Train a system on millions of past purchases marked fraud or not fraud, then flag new ones that match what it learned</button>
+  <button onclick="checkAnswer(this, false)">Flag every purchase made after midnight</button>
+  <p class="feedback"></p>
+</div>
 
-          <div class="quiz">
-            <p><strong>Quick check:</strong> Which of these uses AI?</p>
-            <button onclick="checkAnswer(this, false)">A light switch</button>
-            <button onclick="checkAnswer(this, true)">Videos recommended to you on YouTube</button>
-            <button onclick="checkAnswer(this, false)">A calculator adding 2 + 2</button>
-            <p class="feedback"></p>
-          </div>
+<div class="quiz">
+  <p><strong>Apply it:</strong> Which description fits both a recommendation feed and face unlock?</p>
+  <button onclick="checkAnswer(this, true, 'Both learned patterns from large amounts of example data.')">Both were built by finding patterns in large amounts of example data</button>
+  <button onclick="checkAnswer(this, false)">Both are chatbots that generate text</button>
+  <button onclick="checkAnswer(this, false)">Both follow a fixed rule a programmer wrote for every case</button>
+  <button onclick="checkAnswer(this, false)">Both understand people the way a human does</button>
+  <p class="feedback"></p>
+</div>
         </section>
 
         <section class="lesson">
-          <h2>Lesson 2: How does AI learn?</h2>
-          <p>Normal computer programs follow rules that a person writes, like "if an email says FREE MONEY, put it in spam."</p>
-          <p>AI is different. It learns from <strong>examples</strong>. Show it thousands of spam emails and normal emails, and it figures out the patterns by itself. Those examples are called <strong>training data</strong>.</p>
-          <p>Chatbots learn from a huge amount of writing. Then they write answers by <strong>guessing the next word</strong>, over and over. It's like the word suggestions on your phone keyboard, but much bigger.</p>
-          <p>That means AI doesn't really understand things the way people do. It's just very good at patterns.</p>
+          <p>Traditional software is a list of instructions written by a programmer. Machine learning works differently. Developers supply <strong>training data</strong>, a large set of examples, and an algorithm searches for patterns that connect inputs to outputs.</p>
+<p>Training data comes in two forms. When each example carries a label that states the correct answer, such as a photo tagged with what it shows, the process is called <strong>supervised learning</strong>. When the data has no labels, the algorithm must find structure on its own, such as grouping similar items together. That is <strong>unsupervised learning</strong>.</p>
+<p>Notice that there are two phases. <strong>Training</strong> is the learning phase. <strong>Inference</strong> is what happens afterward, when the finished model receives new input it has never seen, like the prompt you type into a chatbot.</p>
+<p>One principle matters above all: a model can only learn patterns that are present in its data. Chatbots are trained on enormous collections of text and write answers by repeatedly predicting a likely next word. That is pattern-matching at huge scale, which is not the same as understanding.</p>
+ <div class="quiz">
+  <p><strong>Apply it:</strong> A music app sorts millions of songs into groups of similar-sounding tracks. Nobody labeled the songs. This is best described as…</p>
+  <button onclick="checkAnswer(this, false)">Supervised learning</button>
+  <button onclick="checkAnswer(this, false)">A rules-based program</button>
+  <button onclick="checkAnswer(this, true, 'With no labels, it found the groups on its own.')">Unsupervised learning</button>
+  <button onclick="checkAnswer(this, false)">A chatbot answering a prompt</button>
+  <p class="feedback"></p>
+</div>
 
-          <div class="quiz">
-            <p><strong>Quick check:</strong> What is training data?</p>
-            <button onclick="checkAnswer(this, true)">The examples an AI learns from</button>
-            <button onclick="checkAnswer(this, false)">The questions you type into a chatbot</button>
-            <button onclick="checkAnswer(this, false)">A list of rules a person writes</button>
-            <p class="feedback"></p>
-          </div>
+<div class="quiz">
+  <p><strong>Apply it:</strong> A model trained on photos of almost one group of people performs worse on everyone else. Which fix is most likely to help?</p>
+  <button onclick="checkAnswer(this, false)">Train it longer on the same photos</button>
+  <button onclick="checkAnswer(this, false)">Run it on a faster computer</button>
+  <button onclick="checkAnswer(this, false)">Add more rules for it to follow</button>
+  <button onclick="checkAnswer(this, true, 'It can only learn patterns that appear in its data.')">Add more varied photos that represent the people it will serve</button>
+  <p class="feedback"></p>
+</div>
         </section>
 
         <section class="lesson">
@@ -76,12 +94,22 @@
           <p><strong>The rule:</strong> always double-check names, dates, numbers, quotes and sources that AI gives you.</p>
 
           <div class="quiz">
-            <p><strong>Quick check:</strong> What is an AI hallucination?</p>
-            <button onclick="checkAnswer(this, false)">When the AI stops working</button>
-            <button onclick="checkAnswer(this, true)">When the AI makes something up and says it like it's true</button>
-            <button onclick="checkAnswer(this, false)">When the AI refuses to answer</button>
-            <p class="feedback"></p>
-          </div>
+  <p>A résumé screener trained on past hires keeps rejecting people from schools that rarely appear in that history. This is an example of…</p>
+  <button onclick="checkAnswer(this, false)">A hallucination</button>
+  <button onclick="checkAnswer(this, false)">Outdated information</button>
+  <button onclick="checkAnswer(this, true, 'It learned patterns from past hires, so it repeats any unfairness in that history.')">Bias from its training data</button>
+  <button onclick="checkAnswer(this, false)">A server error</button>
+  <p class="feedback"></p>
+</div>
+
+<div class="quiz">
+  <p>Why does an AI sound just as confident when it is wrong?</p>
+  <button onclick="checkAnswer(this, false)">It checks its answer against the internet before replying</button>
+  <button onclick="checkAnswer(this, true, 'It predicts fluent, plausible text. Sounding fluent does not mean being true.')">It produces fluent, plausible text, and fluent does not mean true</button>
+  <button onclick="checkAnswer(this, false)">It is programmed to never admit a mistake</button>
+  <button onclick="checkAnswer(this, false)">Sounding confident means the answer was verified</button>
+  <p class="feedback"></p>
+</div>
         </section>
 
   <!-- FOOTER -->
