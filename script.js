@@ -43,9 +43,9 @@ function nextLine() {
 if (document.getElementById('akira-text')) {
   typeLine(lines[0]);
 }
+
 // Runs when someone clicks a quiz answer
 function checkAnswer(button, isRight, why) {
-  feedback.textContent = 'Correct! ' + (why || 'Nice job!');
   const quiz = button.parentElement;
   const buttons = quiz.querySelectorAll('button');
   const feedback = quiz.querySelector('.feedback');
@@ -57,14 +57,16 @@ function checkAnswer(button, isRight, why) {
 
   if (isRight) {
     button.classList.add('right');
-       feedback.textContent = 'Correct! ' + (why || 'Nice job!');
-    // Lock the quiz so nothing else can be clicked
+    feedback.textContent = 'Correct! ' + (why || 'Nice job!');
+
+    // Lock the quiz after a correct answer
     buttons.forEach(function (b) {
       b.disabled = true;
     });
   } else {
     button.classList.add('wrong');
-    feedback.textContent = 'Not quite. Read the lesson again and try another answer.';
+    feedback.textContent =
+      'Not quite. Read the lesson again and try another answer.';
   }
 }
 
@@ -78,7 +80,8 @@ const PAGES = [
   ['practice.html','Practice Chat'],
   ['resources.html','Sources'],
   ['progress.html','My Progress']
-];const UNITS = [
+];
+const UNITS = [
   {n:'Unit 1: AI Basics', p:'learn.html', t:6},
   {n:'Unit 2: AI Skills', p:'learn2.html', t:4},
   {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:6}
@@ -122,7 +125,7 @@ function earn(id, xp) {
     setTimeout(() => toast('🎖️ New badge: ' + b), 1200 * (i + 1)));
 }
 
-// Wrap your checkAnswer so right answers earn XP (10 on first try, 5 after a miss)
+// Wrap checkAnswer so right answers earn XP (10 on first try, 5 after a miss)
 const _check = checkAnswer;
 checkAnswer = function (btn, ok, why) {
   const quiz = btn.parentElement;
@@ -182,6 +185,8 @@ function setTheme(t) {
     };
   }
 })();
+
+/* ===== PRACTICE CHAT CHALLENGES (only runs on practice.html) ===== */
 const TASKS = [
   "History essay on the Civil War, and you don't know how to start.",
   "Stuck on a quadratic equation. Ask it to explain, not just solve.",
@@ -191,14 +196,16 @@ const TASKS = [
   "Your Python code has an error and you don't understand it."
 ];
 let current = null;
-TASKS.forEach((t, i) => {
-  const b = document.createElement('button');
-  b.textContent = 'Challenge ' + (i + 1);
-  b.onclick = () => {
-    current = i;
-    document.getElementById('task-box').textContent = 'Your challenge: ' + t;
-    document.querySelectorAll('#tasks button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-  };
-  document.getElementById('tasks').appendChild(b);
-});
+if (document.getElementById('tasks')) {
+  TASKS.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.textContent = 'Challenge ' + (i + 1);
+    b.onclick = () => {
+      current = i;
+      document.getElementById('task-box').textContent = 'Your challenge: ' + t;
+      document.querySelectorAll('#tasks button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    };
+    document.getElementById('tasks').appendChild(b);
+  });
+}
