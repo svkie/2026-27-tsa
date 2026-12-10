@@ -483,3 +483,7 @@ a.card h3 { color: var(--main); }
 .sources { max-width: 900px; padding-left: 24px; }
 .sources li { margin-bottom: 14px; }
 .sources li:target { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+/* ===== RESOURCES: REFLECTION PAGES ===== */
+.reflection { margin: 0 0 28px; max-width: 900px; }
+.reflection img { display: block; width: 100%; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.reflection figcaption { color: var(--muted); font-size: 0.9em; margin-top: 8px; }

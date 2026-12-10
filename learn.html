@@ -29,85 +29,114 @@
         <p class="intro">Short lessons about how AI works and how to use it well. Read each lesson, then try the quick check at the end.</p>
 
         <section class="lesson">
-  <p>Let's start with a definition. <strong>Artificial intelligence (AI)</strong> is any computer system that performs a task we normally associate with human thinking, such as recognizing faces, translating languages, or deciding what you might want to watch next.</p>
-<p>AI is a broad field, not a single product. You already interact with several kinds of it:</p>
+  <h2>Lesson 1: How AI answers</h2>
+<p><strong>Generative AI</strong> is artificial intelligence that can create its own content by studying patterns in existing data. This can be code generation, image or video generation, text generation, and more.</p>
+<p><strong>Key idea:</strong> AI generates content, it doesn't just retrieve it from sources. You must know the information is reliable before you use it.</p>
+
+<h3>Types of AI systems</h3>
 <ul>
-  <li>Face unlock on your phone</li>
-  <li>Recommendations on YouTube or TikTok</li>
-  <li>Next-word suggestions on your keyboard</li>
-  <li>Chatbots like ChatGPT, Claude and Gemini</li>
+  <li><strong>Traditional:</strong> uses set rules or logic to make a prediction or decision about a specific task.</li>
+  <li><strong>Generative:</strong> makes new content using learned patterns.</li>
+  <li><strong>Predictive:</strong> predicts or estimates future outcomes based on data.</li>
+  <li><strong>Specialized:</strong> an AI system trained to do one specific task.</li>
 </ul>
-<p>Now consider <em>how</em> systems like these get built. A thermostat that switches on the heat below 68°F follows an instruction a person wrote. A streaming service, on the other hand, was never handed a list of your favorite genres. It worked out your taste from patterns in what millions of viewers watched. That second approach is called <strong>machine learning</strong>, and it is one approach within the larger field of AI.</p>
-<p>As you move through this unit, ask yourself about every system you meet: how was it built?</p>
   <div class="quiz">
-  <p><strong>Apply it:</strong> A bank wants to flag fraudulent card purchases. Which design is an example of machine learning?</p>
-  <button onclick="checkAnswer(this, false)">Flag every purchase over $5,000</button>
-  <button onclick="checkAnswer(this, false)">Flag purchases from a list of countries chosen by a manager</button>
-  <button onclick="checkAnswer(this, true, 'It found patterns in past examples instead of following a written rule.')">Train a system on millions of past purchases marked fraud or not fraud, then flag new ones that match what it learned</button>
-  <button onclick="checkAnswer(this, false)">Flag every purchase made after midnight</button>
+  <p>An AI studies patterns in thousands of existing songs, then writes a brand-new song. Which type of AI is this?</p>
+  <button onclick="checkAnswer(this, false)">Traditional: it follows set rules</button>
+  <button onclick="checkAnswer(this, false)">Predictive: it estimates a future outcome</button>
+  <button onclick="checkAnswer(this, true, 'Generative AI makes new content using learned patterns.')">Generative: it makes new content using learned patterns</button>
+  <button onclick="checkAnswer(this, false)">A search that retrieves an existing song</button>
   <p class="feedback"></p>
 </div>
 
 <div class="quiz">
-  <p><strong>Apply it:</strong> Which description fits both a recommendation feed and face unlock?</p>
-  <button onclick="checkAnswer(this, true, 'Both learned patterns from large amounts of example data.')">Both were built by finding patterns in large amounts of example data</button>
-  <button onclick="checkAnswer(this, false)">Both are chatbots that generate text</button>
-  <button onclick="checkAnswer(this, false)">Both follow a fixed rule a programmer wrote for every case</button>
-  <button onclick="checkAnswer(this, false)">Both understand people the way a human does</button>
+  <p> Why must you check what a generative AI tells you before using it?</p>
+  <button onclick="checkAnswer(this, false)">It only copies exact text from websites</button>
+  <button onclick="checkAnswer(this, true, 'It generates content instead of retrieving it, so you have to confirm it is reliable.')">It generates content instead of just retrieving it from sources, so it may not be reliable</button>
+  <button onclick="checkAnswer(this, false)">It always lists the sources it used</button>
+  <button onclick="checkAnswer(this, false)">It can only make images, never text</button>
   <p class="feedback"></p>
 </div>
         </section>
 
         <section class="lesson">
-          <p>Traditional software is a list of instructions written by a programmer. Machine learning works differently. Developers supply <strong>training data</strong>, a large set of examples, and an algorithm searches for patterns that connect inputs to outputs.</p>
-<p>Training data comes in two forms. When each example carries a label that states the correct answer, such as a photo tagged with what it shows, the process is called <strong>supervised learning</strong>. When the data has no labels, the algorithm must find structure on its own, such as grouping similar items together. That is <strong>unsupervised learning</strong>.</p>
-<p>Notice that there are two phases. <strong>Training</strong> is the learning phase. <strong>Inference</strong> is what happens afterward, when the finished model receives new input it has never seen, like the prompt you type into a chatbot.</p>
-<p>One principle matters above all: a model can only learn patterns that are present in its data. Chatbots are trained on enormous collections of text and write answers by repeatedly predicting a likely next word. That is pattern-matching at huge scale, which is not the same as understanding.</p>
+<h2>Lesson 2: How AI makes its response</h2>
+<p>Every response goes through the same process:</p>
+<ol>
+  <li>Data collection / training</li>
+  <li>Processing user input</li>
+  <li>Response generation</li>
+  <li>Output</li>
+</ol>
+
+<h3>The AI training process</h3>
+<ul>
+  <li>Pretraining</li>
+  <li>Fine-tuning</li>
+  <li>Human feedback</li>
+  <li>Safety training</li>
+</ul>
+
+<h3>Transformer architecture</h3>
+<p>The transformer is a neural network architecture that was produced in 2017. It improved natural language processing.</p>
+<ul>
+  <li><strong>Attention mechanisms</strong> help process relationships between tokens.</li>
+  <li>Used for processing during training.</li>
+  <li>Incorporates contextual relationships within sequences.</li>
+  <li>Can be used with very large datasets and model sizes.</li>
+</ul>
  <div class="quiz">
-  <p><strong>Apply it:</strong> A music app sorts millions of songs into groups of similar-sounding tracks. Nobody labeled the songs. This is best described as…</p>
-  <button onclick="checkAnswer(this, false)">Supervised learning</button>
-  <button onclick="checkAnswer(this, false)">A rules-based program</button>
-  <button onclick="checkAnswer(this, true, 'With no labels, it found the groups on its own.')">Unsupervised learning</button>
-  <button onclick="checkAnswer(this, false)">A chatbot answering a prompt</button>
+  <p> Which is the correct order of the four steps in how AI makes a response?</p>
+  <button onclick="checkAnswer(this, false)">Output, response generation, processing user input, data collection</button>
+  <button onclick="checkAnswer(this, false)">Processing user input, data collection, output, response generation</button>
+  <button onclick="checkAnswer(this, true, 'Training comes first, then the AI processes your input, generates a response, and gives the output.')">Data collection / training, processing user input, response generation, output</button>
+  <button onclick="checkAnswer(this, false)">Response generation, data collection, output, processing user input</button>
   <p class="feedback"></p>
 </div>
 
 <div class="quiz">
-  <p><strong>Apply it:</strong> A model trained on photos of almost one group of people performs worse on everyone else. Which fix is most likely to help?</p>
-  <button onclick="checkAnswer(this, false)">Train it longer on the same photos</button>
-  <button onclick="checkAnswer(this, false)">Run it on a faster computer</button>
-  <button onclick="checkAnswer(this, false)">Add more rules for it to follow</button>
-  <button onclick="checkAnswer(this, true, 'It can only learn patterns that appear in its data.')">Add more varied photos that represent the people it will serve</button>
+  <p> What do attention mechanisms in a transformer help with?</p>
+  <button onclick="checkAnswer(this, false)">Searching the internet for the answer</button>
+  <button onclick="checkAnswer(this, false)">Collecting the training data</button>
+  <button onclick="checkAnswer(this, true, 'Attention mechanisms help process relationships between tokens.')">Processing relationships between tokens</button>
+  <button onclick="checkAnswer(this, false)">Making sure the answer is true</button>
   <p class="feedback"></p>
 </div>
         </section>
 
         <section class="lesson">
-          <h2>Lesson 3: Why AI makes mistakes</h2>
-          <p>Because AI guesses what <em>sounds</em> right, it is sometimes wrong. Here's how:</p>
-          <ul>
-            <li><strong>Hallucinations:</strong> AI can make up facts, quotes or sources that sound completely real.</li>
-            <li><strong>Old information:</strong> AI learns from information up to a certain date, so it might not know about recent events.</li>
-            <li><strong>Bias:</strong> if the examples it learned from were unfair, its answers can be unfair too.</li>
-            <li><strong>Sounding sure:</strong> AI sounds just as confident when it's wrong as when it's right.</li>
-          </ul>
-          <p><strong>The rule:</strong> always double-check names, dates, numbers, quotes and sources that AI gives you.</p>
+       <h2>Lesson 3: AI limitations</h2>
 
-          <div class="quiz">
-  <p>A résumé screener trained on past hires keeps rejecting people from schools that rarely appear in that history. This is an example of…</p>
-  <button onclick="checkAnswer(this, false)">A hallucination</button>
-  <button onclick="checkAnswer(this, false)">Outdated information</button>
-  <button onclick="checkAnswer(this, true, 'It learned patterns from past hires, so it repeats any unfairness in that history.')">Bias from its training data</button>
-  <button onclick="checkAnswer(this, false)">A server error</button>
+<h3>1. Hallucinations</h3>
+<ul>
+  <li>A hallucination is when AI falsifies data but says it in a confident tone, making it seem real.</li>
+  <li>A Stanford study across 26 models found that the amount of made-up data can range from 22% to 94%.</li>
+</ul>
+
+<h3>2. Specializations like medicine</h3>
+<ul>
+  <li>12 LLMs were tested on clinical questions and had an accuracy from 46% to 74%.</li>
+</ul>
+
+<h3>3. Document summarization</h3>
+<ul>
+  <li>Evaluating and restating a given text has only a 1.5% hallucination rate.</li>
+</ul>
+<div class="quiz">
+  <p>An AI states a made-up fact in a confident tone, so it seems real. What is this called?</p>
+  <button onclick="checkAnswer(this, false)">Fine-tuning</button>
+  <button onclick="checkAnswer(this, false)">Pretraining</button>
+  <button onclick="checkAnswer(this, false)">Document summarization</button>
+  <button onclick="checkAnswer(this, true, 'A hallucination is falsified data said with a confident tone.')">A hallucination</button>
   <p class="feedback"></p>
 </div>
 
 <div class="quiz">
-  <p>Why does an AI sound just as confident when it is wrong?</p>
-  <button onclick="checkAnswer(this, false)">It checks its answer against the internet before replying</button>
-  <button onclick="checkAnswer(this, true, 'It predicts fluent, plausible text. Sounding fluent does not mean being true.')">It produces fluent, plausible text, and fluent does not mean true</button>
-  <button onclick="checkAnswer(this, false)">It is programmed to never admit a mistake</button>
-  <button onclick="checkAnswer(this, false)">Sounding confident means the answer was verified</button>
+  <p>In the research, which task had the lowest hallucination rate?</p>
+  <button onclick="checkAnswer(this, false)">Answering clinical questions</button>
+  <button onclick="checkAnswer(this, true, 'Restating a text you give it had only a 1.5% hallucination rate.')">Restating a text you give it</button>
+  <button onclick="checkAnswer(this, false)">Answering any question from memory</button>
+  <button onclick="checkAnswer(this, false)">Writing sources for a paper</button>
   <p class="feedback"></p>
 </div>
         </section>

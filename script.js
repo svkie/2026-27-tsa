@@ -81,10 +81,10 @@ const PAGES = [
   ['resources.html','Sources'],
   ['progress.html','My Progress']
 ];
-const UNITS = [
+  const UNITS = [
   {n:'Unit 1: AI Basics', p:'learn.html', t:6},
-  {n:'Unit 2: AI Skills', p:'learn2.html', t:4},
-  {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:6}
+  {n:'Unit 2: AI Skills', p:'learn2.html', t:3},
+  {n:'Unit 3: Ethics & Tools', p:'learn3.html', t:5}
 ];
 const done = d => Object.keys(d.done).length;
 const BADGES = [
